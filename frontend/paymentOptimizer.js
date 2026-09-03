@@ -4,10 +4,8 @@
 
 (function () {
   "use strict";
-
-  const API_BASE =
-    "http://localhost:5001/api";
-
+const API_BASE =
+  "https://ai-shopping-agent-api.onrender.com/api";
   /*
    * Razorpay Test Mode amount.
    *
