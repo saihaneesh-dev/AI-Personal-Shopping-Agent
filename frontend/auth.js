@@ -2,7 +2,7 @@
 // AI SHOPPING AGENT — AUTHENTICATION
 // =========================================================
 
-const AUTH_API_BASE = "http://localhost:5001/api";
+const API_BASE ="https://ai-shopping-agent-api.onrender.com/api";
 
 // =========================================================
 // SAVE LOGIN SESSION
