@@ -2,7 +2,7 @@
 // AI SHOPPING AGENT — FRONTEND JAVASCRIPT
 // =========================================================
 
-const API_BASE = "http://localhost:5001/api";
+const API_BASE ="https://ai-shopping-agent-api.onrender.com/api";
 
 
 // =========================================================
