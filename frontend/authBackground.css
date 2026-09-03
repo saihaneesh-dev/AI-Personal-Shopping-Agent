@@ -1,0 +1,62 @@
+/* =========================================================
+   AI SHOPPING AGENT — MINIMAL LOGIN BACKGROUND
+   ========================================================= */
+
+/*
+ * Only active while the authentication screen is visible.
+ * The :has() selector prevents this background from affecting
+ * the main dashboard after login.
+ */
+
+body:has(#authScreen) {
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(124, 92, 255, 0.07),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(99, 102, 241, 0.045),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 88% 78%,
+      rgba(168, 85, 247, 0.04),
+      transparent 30%
+    ),
+    #f6f7fb !important;
+}
+
+/*
+ * Very subtle texture/depth.
+ * No heavy pattern, no distracting shapes.
+ */
+
+body:has(#authScreen)::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.42),
+      transparent 42%,
+      rgba(255, 255, 255, 0.28)
+    );
+
+  z-index: 0;
+}
+
+/*
+ * Keep the authentication card above the background layer.
+ */
+
+body:has(#authScreen) #authScreen {
+  position: relative;
+  z-index: 1;
+}

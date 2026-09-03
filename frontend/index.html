@@ -1,0 +1,4268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>AI Shopping Agent</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="authBackground.css" />
+  <link rel="stylesheet" href="spendingGuard.css">
+  <link rel="stylesheet" href="paymentOptimizer.css">
+  <link rel="stylesheet" href="orderConfirmation.css">
+
+  <!-- =====================================================
+       PROFILE + NOTIFICATION + PRICE CHART STYLES
+  ====================================================== -->
+
+  <style>
+
+    /* =====================================================
+       PROFILE MENU CONTAINER
+    ====================================================== */
+
+    .profile-menu-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+
+    /* =====================================================
+       PROFILE BUTTON
+    ====================================================== */
+
+    .profile-login-button {
+      width: 44px !important;
+      height: 44px !important;
+
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      padding: 0 !important;
+      margin: 0 !important;
+
+      border: 1px solid #ddd !important;
+      border-radius: 50% !important;
+
+      background: #ffffff !important;
+
+      cursor: pointer !important;
+
+      font-size: 25px !important;
+      line-height: 1 !important;
+
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08) !important;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease !important;
+    }
+
+
+    .profile-login-button:hover {
+      transform: scale(1.05) !important;
+
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.12) !important;
+    }
+
+
+    /* =====================================================
+       PROFILE DROPDOWN
+    ====================================================== */
+
+    .profile-dropdown {
+      position: absolute !important;
+
+      top: calc(100% + 10px) !important;
+      right: 0 !important;
+
+      width: 250px !important;
+
+      padding: 14px !important;
+
+      background: #ffffff !important;
+
+      border: 1px solid #e5e5e5 !important;
+
+      border-radius: 15px !important;
+
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.16) !important;
+
+      z-index: 99999 !important;
+
+      display: none !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    .profile-dropdown.show {
+      display: block !important;
+    }
+
+
+    /* =====================================================
+       USER INFORMATION
+    ====================================================== */
+
+    .profile-dropdown-user {
+      display: flex !important;
+
+      align-items: center !important;
+
+      gap: 11px !important;
+
+      padding: 4px 3px 14px !important;
+    }
+
+
+    .profile-dropdown-avatar {
+      width: 42px !important;
+      height: 42px !important;
+
+      min-width: 42px !important;
+
+      display: flex !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+
+      border-radius: 50% !important;
+
+      background: #eeeaff !important;
+
+      font-size: 21px !important;
+
+      line-height: 1 !important;
+    }
+
+
+    .profile-dropdown-user > div:last-child {
+      min-width: 0 !important;
+
+      display: flex !important;
+
+      flex-direction: column !important;
+
+      gap: 3px !important;
+    }
+
+
+    .profile-dropdown-user strong {
+      display: block !important;
+
+      font-size: 14px !important;
+
+      font-weight: 700 !important;
+
+      color: #171a2b !important;
+
+      white-space: nowrap !important;
+
+      overflow: hidden !important;
+
+      text-overflow: ellipsis !important;
+    }
+
+
+    .profile-dropdown-user span {
+      display: block !important;
+
+      font-size: 12px !important;
+
+      color: #777 !important;
+
+      white-space: nowrap !important;
+
+      overflow: hidden !important;
+
+      text-overflow: ellipsis !important;
+    }
+
+
+    /* =====================================================
+       PROFILE DIVIDER
+    ====================================================== */
+
+    .profile-dropdown-divider {
+      width: 100% !important;
+
+      height: 1px !important;
+
+      background: #e8e8e8 !important;
+
+      margin-bottom: 8px !important;
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    .logout-button {
+      width: 100% !important;
+
+      display: flex !important;
+
+      align-items: center !important;
+
+      gap: 9px !important;
+
+      padding: 10px 11px !important;
+
+      border: none !important;
+
+      border-radius: 9px !important;
+
+      background: transparent !important;
+
+      color: #d9363e !important;
+
+      font-size: 14px !important;
+
+      font-weight: 600 !important;
+
+      text-align: left !important;
+
+      cursor: pointer !important;
+    }
+
+
+    .logout-button:hover {
+      background: #fff0f1 !important;
+    }
+
+
+    /* =====================================================
+       NOTIFICATION SYSTEM
+    ====================================================== */
+
+    .notification-container {
+      position: relative !important;
+
+      display: flex !important;
+
+      align-items: center !important;
+    }
+
+
+    .notification-button {
+      position: relative !important;
+    }
+
+
+    /* =====================================================
+       NOTIFICATION BADGE
+    ====================================================== */
+
+    .notification-badge {
+      position: absolute !important;
+
+      top: -4px !important;
+      right: -4px !important;
+
+      min-width: 18px !important;
+      height: 18px !important;
+
+      padding: 0 4px !important;
+
+      display: none !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+
+      background: #ff3b30 !important;
+
+      color: #ffffff !important;
+
+      border: 2px solid #ffffff !important;
+
+      border-radius: 50% !important;
+
+      font-size: 10px !important;
+
+      font-weight: 700 !important;
+
+      line-height: 1 !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    /* =====================================================
+       NOTIFICATION DROPDOWN
+    ====================================================== */
+
+    .notification-dropdown {
+      position: absolute !important;
+
+      top: calc(100% + 12px) !important;
+
+      right: 0 !important;
+
+      width: 360px !important;
+
+      max-height: 430px !important;
+
+      background: #ffffff !important;
+
+      border: 1px solid #e5e5e5 !important;
+
+      border-radius: 16px !important;
+
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.16) !important;
+
+      z-index: 99999 !important;
+
+      display: none !important;
+
+      overflow: hidden !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    .notification-dropdown.show {
+      display: block !important;
+    }
+
+
+    /* =====================================================
+       NOTIFICATION HEADER
+    ====================================================== */
+
+    .notification-header {
+      display: flex !important;
+
+      align-items: center !important;
+
+      justify-content: space-between !important;
+
+      padding: 16px 18px !important;
+
+      border-bottom: 1px solid #eeeeee !important;
+    }
+
+
+    .notification-header strong {
+      font-size: 17px !important;
+
+      font-weight: 700 !important;
+
+      color: #171a2b !important;
+    }
+
+
+    .mark-read-button {
+      border: none !important;
+
+      background: transparent !important;
+
+      color: #5635e8 !important;
+
+      font-size: 12px !important;
+
+      font-weight: 600 !important;
+
+      cursor: pointer !important;
+
+      padding: 5px !important;
+    }
+
+
+    .mark-read-button:hover {
+      text-decoration: underline !important;
+    }
+
+
+    /* =====================================================
+       NOTIFICATION LIST
+    ====================================================== */
+
+    .notification-list {
+      max-height: 360px !important;
+
+      overflow-y: auto !important;
+    }
+
+
+    .notification-item {
+      display: flex !important;
+
+      gap: 12px !important;
+
+      padding: 15px 18px !important;
+
+      border-bottom: 1px solid #f0f0f0 !important;
+
+      transition:
+        background 0.2s ease !important;
+
+      cursor: pointer !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    .notification-item:hover {
+      background: #f7f7ff !important;
+    }
+
+
+    .notification-item:last-child {
+      border-bottom: none !important;
+    }
+
+
+    .notification-item.unread {
+      background: #faf9ff !important;
+    }
+
+
+    .notification-item.unread:hover {
+      background: #f3f1ff !important;
+    }
+
+
+    .notification-icon {
+      width: 38px !important;
+
+      height: 38px !important;
+
+      min-width: 38px !important;
+
+      display: flex !important;
+
+      align-items: center !important;
+
+      justify-content: center !important;
+
+      border-radius: 11px !important;
+
+      font-size: 18px !important;
+    }
+
+
+    .notification-icon.price {
+      background: #e9f8ee !important;
+    }
+
+
+    .notification-icon.delivery {
+      background: #edf4ff !important;
+    }
+
+
+    .notification-icon.alert {
+      background: #fff4df !important;
+    }
+
+
+    .notification-content {
+      min-width: 0 !important;
+
+      display: flex !important;
+
+      flex-direction: column !important;
+
+      gap: 3px !important;
+    }
+
+
+    .notification-content strong {
+      font-size: 13px !important;
+
+      font-weight: 700 !important;
+
+      color: #171a2b !important;
+    }
+
+
+    .notification-content p {
+      margin: 0 !important;
+
+      font-size: 12px !important;
+
+      line-height: 1.45 !important;
+
+      color: #555b72 !important;
+    }
+
+
+    .notification-content span {
+      font-size: 10px !important;
+
+      color: #9296a5 !important;
+    }
+
+
+    .no-notifications {
+      padding: 35px 20px !important;
+
+      text-align: center !important;
+
+      color: #777 !important;
+    }
+
+
+    .no-notifications span {
+      font-size: 28px !important;
+    }
+
+
+    .no-notifications p {
+      margin: 8px 0 0 !important;
+
+      font-size: 13px !important;
+    }
+
+
+    /* =====================================================
+       PROFESSIONAL AI LOGO
+    ====================================================== */
+
+    .ai-shopping-logo {
+      width: 58px;
+      height: 58px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #6947ff,
+          #4f27d9
+        );
+
+      box-shadow:
+        0 12px 28px rgba(91, 61, 230, 0.25);
+
+      color: #ffffff;
+
+      flex-shrink: 0;
+    }
+
+
+    .ai-shopping-logo svg {
+      width: 36px;
+      height: 36px;
+
+      display: block;
+    }
+
+
+    .brand-icon.ai-shopping-logo {
+      width: 48px !important;
+      height: 48px !important;
+
+      border-radius: 15px !important;
+    }
+
+
+    .brand-icon.ai-shopping-logo svg {
+      width: 31px !important;
+      height: 31px !important;
+    }
+
+
+    /* =====================================================
+       PRICE CHART TOOLTIP
+    ====================================================== */
+
+    .mini-chart {
+      position: relative !important;
+      overflow: visible !important;
+    }
+
+
+    .price-chart-tooltip {
+      position: absolute;
+
+      z-index: 20;
+
+      min-width: 105px;
+
+      padding: 8px 10px;
+
+      border-radius: 10px;
+
+      background: #171a2b;
+
+      color: #ffffff;
+
+      font-size: 11px;
+
+      line-height: 1.35;
+
+      pointer-events: none;
+
+      opacity: 0;
+
+      transform:
+        translate(-50%, -8px)
+        scale(0.94);
+
+      transition:
+        opacity 0.16s ease,
+        transform 0.16s ease;
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+
+    .price-chart-tooltip.show {
+      opacity: 1;
+
+      transform:
+        translate(-50%, -12px)
+        scale(1);
+    }
+
+
+    .price-chart-tooltip strong {
+      display: block;
+
+      font-size: 13px;
+
+      color: #ffffff;
+    }
+
+
+    .price-chart-tooltip span {
+      display: block;
+
+      margin-top: 2px;
+
+      color: #c7c9d6;
+
+      font-size: 10px;
+    }
+
+
+    .price-chart-point {
+      fill: #5635e8;
+
+      stroke: #ffffff;
+
+      stroke-width: 2;
+
+      opacity: 0;
+
+      transition:
+        opacity 0.15s ease,
+        r 0.15s ease;
+    }
+
+
+    .price-chart-point.visible {
+      opacity: 1;
+    }
+
+
+    .price-chart-point.active {
+      r: 6;
+    }
+
+
+    /* =====================================================
+       MOBILE NOTIFICATION
+    ====================================================== */
+
+    @media (max-width: 600px) {
+
+      .notification-dropdown {
+        width: min(
+          360px,
+          calc(100vw - 28px)
+        );
+
+        right: -8px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       AUTHENTICATION SCREEN
+  ====================================================== -->
+
+  <section
+    id="authScreen"
+    class="auth-screen"
+    style="
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+      box-sizing:border-box;
+    "
+  >
+
+    <div
+      class="auth-card"
+      style="
+        width:100%;
+        max-width:450px;
+        padding:40px;
+        border-radius:24px;
+        background:#ffffff;
+        box-shadow:0 20px 60px rgba(0,0,0,0.12);
+        box-sizing:border-box;
+        text-align:center;
+      "
+    >
+
+      <!-- PROFESSIONAL AI SHOPPING LOGO -->
+
+      <div
+        class="auth-logo ai-shopping-logo"
+        aria-label="AI Shopping Agent logo"
+        style="margin:0 auto 14px;"
+      >
+
+        <svg
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+
+          <!-- Shopping bag -->
+
+          <path
+            d="M17 24H47L44.5 50H19.5L17 24Z"
+            fill="white"
+            fill-opacity="0.95"
+          />
+
+          <!-- Bag handle -->
+
+          <path
+            d="M24 24C24 17.5 27.5 13 32 13C36.5 13 40 17.5 40 24"
+            stroke="white"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+
+          <!-- AI spark -->
+
+          <path
+            d="M47 9L49 14L54 16L49 18L47 23L45 18L40 16L45 14L47 9Z"
+            fill="#DCD5FF"
+          />
+
+          <!-- Cart wheel details -->
+
+          <circle
+            cx="25"
+            cy="51"
+            r="3"
+            fill="#6947FF"
+          />
+
+          <circle
+            cx="40"
+            cy="51"
+            r="3"
+            fill="#6947FF"
+          />
+
+          <!-- AI eyes -->
+
+          <circle
+            cx="27"
+            cy="33"
+            r="2.5"
+            fill="#6947FF"
+          />
+
+          <circle
+            cx="37"
+            cy="33"
+            r="2.5"
+            fill="#6947FF"
+          />
+
+          <!-- Smile -->
+
+          <path
+            d="M27 40C29 43 35 43 37 40"
+            stroke="#6947FF"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+
+        </svg>
+
+      </div>
+
+
+      <h1 style="margin:0;">
+        AI Shopping Agent
+      </h1>
+
+
+      <p
+        style="
+          margin:10px 0 30px;
+          color:#666;
+        "
+      >
+        Your personal AI-powered shopping assistant
+      </p>
+
+
+      <!-- =================================================
+           LOGIN FORM
+      ================================================== -->
+
+      <form
+        id="loginForm"
+        class="auth-form"
+      >
+
+        <h2>
+          Welcome Back 👋
+        </h2>
+
+
+        <p>
+          Sign in to shop smarter with AI.
+        </p>
+
+
+        <div
+          class="auth-field"
+          style="
+            text-align:left;
+            margin-top:20px;
+          "
+        >
+
+          <label for="loginEmail">
+            Email
+          </label>
+
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="Enter your email"
+            required
+            autocomplete="email"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:13px;
+              margin-top:7px;
+              border:1px solid #ddd;
+              border-radius:10px;
+              font-size:15px;
+            "
+          />
+
+        </div>
+
+
+        <div
+          class="auth-field"
+          style="
+            text-align:left;
+            margin-top:15px;
+          "
+        >
+
+          <label for="loginPassword">
+            Password
+          </label>
+
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:13px;
+              margin-top:7px;
+              border:1px solid #ddd;
+              border-radius:10px;
+              font-size:15px;
+            "
+          />
+
+        </div>
+
+
+        <button
+          type="submit"
+          id="loginButton"
+          class="auth-button"
+          style="
+            width:100%;
+            margin-top:22px;
+            padding:14px;
+            border:0;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:600;
+          "
+        >
+          Login
+        </button>
+
+
+        <p
+          id="loginMessage"
+          class="auth-message"
+          style="
+            min-height:20px;
+            margin:12px 0;
+          "
+        ></p>
+
+
+        <p class="auth-switch">
+
+          Don't have an account?
+
+          <button
+            type="button"
+            id="showRegister"
+            class="auth-link"
+            style="
+              border:0;
+              background:none;
+              cursor:pointer;
+              font-weight:600;
+            "
+          >
+            Sign Up
+          </button>
+
+        </p>
+
+      </form>
+
+
+      <!-- =================================================
+           REGISTER FORM
+      ================================================== -->
+
+      <form
+        id="registerForm"
+        class="auth-form"
+        style="display:none;"
+      >
+
+        <h2>
+          Create Account ✨
+        </h2>
+
+
+        <p>
+          Create your account to start shopping smarter.
+        </p>
+
+
+        <div
+          class="auth-field"
+          style="
+            text-align:left;
+            margin-top:20px;
+          "
+        >
+
+          <label for="registerName">
+            Full Name
+          </label>
+
+          <input
+            id="registerName"
+            type="text"
+            placeholder="Enter your name"
+            required
+            autocomplete="name"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:13px;
+              margin-top:7px;
+              border:1px solid #ddd;
+              border-radius:10px;
+              font-size:15px;
+            "
+          />
+
+        </div>
+
+
+        <div
+          class="auth-field"
+          style="
+            text-align:left;
+            margin-top:15px;
+          "
+        >
+
+          <label for="registerEmail">
+            Email
+          </label>
+
+          <input
+            id="registerEmail"
+            type="email"
+            placeholder="Enter your email"
+            required
+            autocomplete="email"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:13px;
+              margin-top:7px;
+              border:1px solid #ddd;
+              border-radius:10px;
+              font-size:15px;
+            "
+          />
+
+        </div>
+
+
+        <div
+          class="auth-field"
+          style="
+            text-align:left;
+            margin-top:15px;
+          "
+        >
+
+          <label for="registerPassword">
+            Password
+          </label>
+
+          <input
+            id="registerPassword"
+            type="password"
+            placeholder="Minimum 6 characters"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            style="
+              width:100%;
+              box-sizing:border-box;
+              padding:13px;
+              margin-top:7px;
+              border:1px solid #ddd;
+              border-radius:10px;
+              font-size:15px;
+            "
+          />
+
+        </div>
+
+
+        <button
+          type="submit"
+          id="registerButton"
+          class="auth-button"
+          style="
+            width:100%;
+            margin-top:22px;
+            padding:14px;
+            border:0;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:600;
+          "
+        >
+          Create Account
+        </button>
+
+
+        <p
+          id="registerMessage"
+          class="auth-message"
+          style="
+            min-height:20px;
+            margin:12px 0;
+          "
+        ></p>
+
+
+        <p class="auth-switch">
+
+          Already have an account?
+
+          <button
+            type="button"
+            id="showLogin"
+            class="auth-link"
+            style="
+              border:0;
+              background:none;
+              cursor:pointer;
+              font-weight:600;
+            "
+          >
+            Login
+          </button>
+
+        </p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       APP
+  ====================================================== -->
+
+  <div
+    id="shoppingApp"
+    class="app"
+    style="display:none;"
+  >
+
+    <!-- ===================================================
+         SIDEBAR
+    ==================================================== -->
+
+    <aside class="sidebar">
+
+      <div class="brand">
+
+        <!-- PROFESSIONAL AI SHOPPING LOGO -->
+
+        <div class="brand-icon ai-shopping-logo">
+
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M17 24H47L44.5 50H19.5L17 24Z"
+              fill="white"
+              fill-opacity="0.95"
+            />
+
+            <path
+              d="M24 24C24 17.5 27.5 13 32 13C36.5 13 40 17.5 40 24"
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+
+            <path
+              d="M47 9L49 14L54 16L49 18L47 23L45 18L40 16L45 14L47 9Z"
+              fill="#DCD5FF"
+            />
+
+            <circle
+              cx="27"
+              cy="33"
+              r="2.5"
+              fill="#6947FF"
+            />
+
+            <circle
+              cx="37"
+              cy="33"
+              r="2.5"
+              fill="#6947FF"
+            />
+
+            <path
+              d="M27 40C29 43 35 43 37 40"
+              stroke="#6947FF"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </div>
+
+        <div>
+          <h2>AI Shopping Agent</h2>
+          <p>Smart. Personal. Helpful.</p>
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           ONLY USEFUL MVP NAVIGATION
+      ================================================== -->
+
+      <nav class="navigation">
+
+        <a href="#" class="nav-item active">
+          <span>⌂</span>
+          <span>Home</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>⌕</span>
+          <span>Search</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>✦</span>
+          <span>Recommendations</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>◷</span>
+          <span>Price Tracker</span>
+        </a>
+
+        <a
+          href="javascript:void(0)"
+          data-open-cart
+          class="nav-item"
+        >
+          <span>🛒</span>
+          <span>Cart</span>
+        </a>
+
+      </nav>
+
+
+      <!-- =================================================
+           BUDGET SAVINGS
+      ================================================== -->
+
+      <div
+        class="spending-card"
+        id="budgetSavingsCard"
+      >
+
+        <h3>
+          Budget Savings
+        </h3>
+
+
+        <div class="spending-circle">
+
+          <div class="spending-inner">
+
+            <strong id="budgetSavingsAmount">
+              —
+            </strong>
+
+            <span id="budgetSavingsLabel">
+              Select a product
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="spending-progress">
+
+          <div id="budgetSavingsProgress"></div>
+
+        </div>
+
+
+        <p id="budgetSavingsText">
+          Select a product to see your savings.
+        </p>
+
+
+        <div class="budget-summary">
+
+          <div>
+            <span>Budget</span>
+
+            <strong id="budgetAmount">
+              —
+            </strong>
+          </div>
+
+
+          <div>
+            <span>Product</span>
+
+            <strong id="selectedProductPrice">
+              —
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- ===================================================
+         MAIN CONTENT
+    ==================================================== -->
+
+    <main class="main-content">
+
+
+      <!-- =================================================
+           HEADER
+      ================================================== -->
+
+      <header class="top-header">
+
+        <div class="welcome">
+
+          <h1>
+            👋 Hello, Haneesh!
+          </h1>
+
+          <p>
+            What can I help you find today?
+          </p>
+
+        </div>
+
+
+        <!-- =================================================
+             HEADER ACTIONS
+        ================================================== -->
+
+        <div class="header-actions">
+
+
+          <!-- =================================================
+               NOTIFICATIONS
+          ================================================== -->
+
+          <div class="notification-container">
+
+            <button
+              type="button"
+              id="notificationButton"
+              class="icon-button notification-button"
+              title="Notifications"
+              aria-label="Notifications"
+              aria-expanded="false"
+            >
+
+              🔔
+
+              <span
+                id="notificationBadge"
+                class="notification-badge"
+              ></span>
+
+            </button>
+
+
+            <div
+              id="notificationDropdown"
+              class="notification-dropdown"
+            >
+
+              <div class="notification-header">
+
+                <strong>
+                  Notifications
+                </strong>
+
+                <button
+                  type="button"
+                  id="markNotificationsRead"
+                  class="mark-read-button"
+                >
+                  Mark all read
+                </button>
+
+              </div>
+
+
+              <div
+                id="notificationList"
+                class="notification-list"
+              >
+
+                <div
+                  id="notificationLoading"
+                  class="no-notifications"
+                >
+
+                  <span>
+                    ⏳
+                  </span>
+
+                  <p>
+                    Loading notifications...
+                  </p>
+
+                </div>
+
+
+                <div
+                  id="noNotifications"
+                  class="no-notifications"
+                  style="display:none;"
+                >
+
+                  <span>
+                    🔔
+                  </span>
+
+                  <p>
+                    You're all caught up!
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================
+               PROFILE
+          ================================================== -->
+
+          <div class="profile-menu-container">
+
+            <button
+              type="button"
+              id="profileButton"
+              class="profile-login-button"
+              title="Account"
+              aria-label="Account"
+              aria-expanded="false"
+            >
+              👤
+            </button>
+
+
+            <div
+              id="profileDropdown"
+              class="profile-dropdown"
+            >
+
+              <div class="profile-dropdown-user">
+
+                <div class="profile-dropdown-avatar">
+                  👤
+                </div>
+
+
+                <div>
+
+                  <strong id="profileDropdownName">
+                    Haneesh Sais
+                  </strong>
+
+                  <span id="profileDropdownUsername">
+                    username
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="profile-dropdown-divider"></div>
+
+
+              <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+              >
+
+                <span>
+                  ↪
+                </span>
+
+                <span>
+                  Logout
+                </span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- =================================================
+           SEARCH
+      ================================================== -->
+
+      <section class="search-section">
+
+        <div class="search-box">
+
+          <span class="search-sparkle">
+            ✨
+          </span>
+
+          <input
+            id="shoppingInput"
+            type="text"
+            placeholder="Tell me what you want to buy..."
+          />
+
+          <button
+            id="searchButton"
+            class="search-button"
+          >
+
+            <span>
+              ⌕
+            </span>
+
+            Search
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =========================================================
+           REQUIREMENTS CARD
+      ========================================================= -->
+
+      <section class="requirements-card">
+
+        <div class="requirements-title">
+          <strong>Your Requirements</strong>
+        </div>
+
+
+        <div class="requirement">
+
+          <div class="requirement-icon laptop-icon">
+            ▣
+          </div>
+
+          <div class="requirement-text">
+
+            <span>
+              Category
+            </span>
+
+            <strong id="requirementCategory">
+              Laptop
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="requirement">
+
+          <div class="requirement-icon budget-icon">
+            ₹
+          </div>
+
+          <div class="requirement-text">
+
+            <span>
+              Budget
+            </span>
+
+            <strong id="requirementBudget">
+              Under ₹70,000
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="requirement">
+
+          <div class="requirement-icon feature-icon">
+            &lt;/&gt;
+          </div>
+
+          <div class="requirement-text">
+
+            <span>
+              Use Case / Features
+            </span>
+
+            <strong id="requirementFeatures">
+              Coding, Good Battery
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="requirement">
+
+          <div class="requirement-icon delivery-icon">
+            🚚
+          </div>
+
+          <div class="requirement-text">
+
+            <span>
+              Delivery
+            </span>
+
+            <strong id="requirementDelivery">
+              Within 2 days
+            </strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =================================================
+           CONTENT GRID
+      ================================================== -->
+
+      <div class="content-grid">
+
+
+        <!-- ===============================================
+             RECOMMENDATIONS
+        ================================================ -->
+
+        <section class="recommendations-section">
+
+          <div class="section-heading">
+
+            <div>
+
+              <span class="section-icon">
+                ✦
+              </span>
+
+              <h2>
+                Best Recommendations
+              </h2>
+
+            </div>
+
+            <span
+              id="resultCount"
+              class="result-count"
+            >
+              3 products
+            </span>
+
+          </div>
+
+
+          <div
+            id="recommendations"
+            class="recommendations"
+          >
+          </div>
+
+          <!-- AI NOTE -->
+
+          <div class="ai-note">
+
+            <span>
+              ⓘ
+            </span>
+
+            <p>
+              All recommendations are AI-generated
+              based on your preferences, product data,
+              price history and reviews.
+            </p>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===============================================
+             RIGHT SIDEBAR
+        ================================================ -->
+
+        <aside class="right-sidebar">
+
+
+          <!-- FILTERS -->
+
+          <div class="side-card filters-card">
+
+            <div class="side-card-header">
+
+              <h3>
+                Filters
+              </h3>
+
+              <button
+  id="resetFilters"
+  class="reset-button"
+  type="button"
+  style="
+    border: 1px solid #e1dff0;
+    background: #ffffff;
+    color: #6d28d9;
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  "
+  onmouseover="
+    this.style.background='#f7f3ff';
+    this.style.borderColor='#c4b5fd';
+  "
+  onmouseout="
+    this.style.background='#ffffff';
+    this.style.borderColor='#e1dff0';
+  "
+>
+  Reset
+</button>
+
+            </div>
+
+
+            <div class="filter-group">
+
+              <div class="filter-label">
+
+                <span>
+                  Max Price
+                </span>
+
+                <strong id="priceValue">
+                  ₹70,000
+                </strong>
+
+              </div>
+
+              <input
+                id="priceSlider"
+                type="range"
+                min="0"
+                max="150000"
+                value="70000"
+                step="1000"
+              />
+
+              <div class="range-labels">
+
+                <span>
+                  ₹0
+                </span>
+
+                <span>
+                  ₹1,50,000
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="filter-group">
+
+              <span class="filter-title">
+                Minimum Rating
+              </span>
+
+              <div
+                id="ratingFilter"
+                class="rating-filter"
+              >
+
+                <button data-rating="1">
+                  ★
+                </button>
+
+                <button data-rating="2">
+                  ★
+                </button>
+
+                <button data-rating="3">
+                  ★
+                </button>
+
+                <button data-rating="4">
+                  ★
+                </button>
+
+                <button data-rating="5">
+                  ★
+                </button>
+
+                <span>
+                  & above
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="filter-group">
+
+              <label for="useCase">
+                Use Case
+              </label>
+
+              <select id="useCase">
+
+                <option value="">
+                  All
+                </option>
+
+                <option value="coding">
+                  Coding
+                </option>
+
+                <option value="gaming">
+                  Gaming
+                </option>
+
+                <option value="student">
+                  Student
+                </option>
+
+                <option value="office">
+                  Office
+                </option>
+
+                <option value="business">
+                  Business
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+              <label for="deliveryDays">
+                Max Delivery Days
+              </label>
+
+              <select id="deliveryDays">
+
+                <option value="">
+                  Any delivery time
+                </option>
+
+                <option value="1">
+                  Within 1 day
+                </option>
+
+                <option value="2">
+                  Within 2 days
+                </option>
+
+                <option value="3">
+                  Within 3 days
+                </option>
+
+                <option value="5">
+                  Within 5 days
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <button
+              id="applyFilters"
+              class="apply-button"
+            >
+              Apply Filters
+            </button>
+
+          </div>
+
+
+
+          <!-- =================================================
+               PRICE INSIGHTS
+          ================================================== -->
+
+          <div class="side-card price-insights">
+
+            <h3>
+              Price Insights
+            </h3>
+
+
+            <div
+              class="mini-chart"
+              id="priceInsightsChart"
+            >
+
+              <svg
+                id="priceInsightsSvg"
+                viewBox="0 0 300 100"
+                preserveAspectRatio="none"
+              >
+
+                <polyline
+                  id="priceInsightsLine"
+                  points="0,70 30,55 60,65 90,40 120,60 150,30 180,65 210,50 240,60 270,35 300,48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                />
+
+              </svg>
+
+
+              <div
+                id="priceChartTooltip"
+                class="price-chart-tooltip"
+              >
+
+                <strong>
+                  ₹0
+                </strong>
+
+                <span>
+                  Price history
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <p>
+              Prices are currently
+              <strong>
+                stable
+              </strong>
+              for laptops in your range.
+            </p>
+
+
+            <button
+              class="text-button"
+              type="button"
+            >
+              View Price History →
+            </button>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       INITIAL LAPTOP VISUALS
+  ====================================================== -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+
+        const initialProducts = {
+
+          laptop_001: {
+
+            id: "laptop_001",
+            name: "AeroBook Pro 14",
+            brand: "AeroBook",
+            processor: "Intel Core i7-13620H",
+            ram: 16,
+            storage: 512,
+            gpu: "RTX 3050",
+            display: "14-inch 2.8K OLED",
+            batteryScore: 88,
+            weight: 1.45
+
+          },
+
+
+          laptop_002: {
+
+            id: "laptop_002",
+            name: "NovaBook Studio 15",
+            brand: "NovaBook",
+            processor: "AMD Ryzen 7 7840HS",
+            ram: 16,
+            storage: 512,
+            gpu: "RTX 4050",
+            display: "15.6-inch QHD 165Hz",
+            batteryScore: 82,
+            weight: 1.78
+
+          },
+
+
+          laptop_003: {
+
+            id: "laptop_003",
+            name: "ZenLite Air 14",
+            brand: "ZenLite",
+            processor: "Intel Core Ultra 5",
+            ram: 16,
+            storage: 512,
+            gpu: "Integrated",
+            display: "14-inch 2.8K OLED",
+            batteryScore: 94,
+            weight: 1.25
+
+          }
+
+        };
+
+
+        document
+          .querySelectorAll(
+            "[data-laptop-visual]"
+          )
+          .forEach(
+            container => {
+
+              const productId =
+                container.dataset
+                  .laptopVisual;
+
+
+              const product =
+                initialProducts[
+                  productId
+                ];
+
+
+              if (
+                !product ||
+                typeof generateLaptopVisual !==
+                  "function"
+              ) {
+
+                return;
+
+              }
+
+
+              container.innerHTML =
+                generateLaptopVisual(
+                  product
+                );
+
+            }
+          );
+
+      }
+    );
+
+  </script>
+
+
+
+  <!-- =====================================================
+       AUTHENTICATION JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+
+    const AUTH_API_BASE =
+      "http://localhost:5001/api";
+
+
+    const authScreen =
+      document.getElementById(
+        "authScreen"
+      );
+
+
+    const shoppingApp =
+      document.getElementById(
+        "shoppingApp"
+      );
+
+
+    const loginForm =
+      document.getElementById(
+        "loginForm"
+      );
+
+
+    const registerForm =
+      document.getElementById(
+        "registerForm"
+      );
+
+
+    const showRegister =
+      document.getElementById(
+        "showRegister"
+      );
+
+
+    const showLogin =
+      document.getElementById(
+        "showLogin"
+      );
+
+
+    const loginMessage =
+      document.getElementById(
+        "loginMessage"
+      );
+
+
+    const registerMessage =
+      document.getElementById(
+        "registerMessage"
+      );
+
+
+    const loginButton =
+      document.getElementById(
+        "loginButton"
+      );
+
+
+    const registerButton =
+      document.getElementById(
+        "registerButton"
+      );
+
+
+
+    /* =====================================================
+       CHECK AUTHENTICATION
+    ====================================================== */
+
+    function checkAuthentication() {
+
+      const token =
+        localStorage.getItem(
+          "shoppingAgentToken"
+        );
+
+
+      const savedUser =
+        localStorage.getItem(
+          "shoppingAgentUser"
+        );
+
+
+      if (
+        token &&
+        savedUser
+      ) {
+
+        try {
+
+          const user =
+            JSON.parse(
+              savedUser
+            );
+
+
+          showShoppingApp(
+            user
+          );
+
+
+        } catch (error) {
+
+          console.warn(
+            "Invalid saved user data."
+          );
+
+
+          logoutUser();
+
+        }
+
+
+      } else {
+
+        showAuthScreen();
+
+      }
+
+    }
+
+
+
+    function showAuthScreen() {
+
+      if (authScreen) {
+
+        authScreen.style.display =
+          "flex";
+
+      }
+
+
+      if (shoppingApp) {
+
+        shoppingApp.style.display =
+          "none";
+
+      }
+
+    }
+
+
+
+    function showShoppingApp(
+      user
+    ) {
+
+      if (authScreen) {
+
+        authScreen.style.display =
+          "none";
+
+      }
+
+
+      if (shoppingApp) {
+
+        shoppingApp.style.display =
+          "flex";
+
+      }
+
+
+      updateLoggedInUser(
+        user
+      );
+
+      loadNotifications();
+
+    }
+
+
+
+    /* =====================================================
+       UPDATE LOGGED-IN USER
+    ====================================================== */
+
+    function updateLoggedInUser(
+      user
+    ) {
+
+      if (!user) {
+
+        return;
+
+      }
+
+
+      const userName =
+        user.name ||
+        "User";
+
+
+      const firstLetter =
+        userName
+          .charAt(0)
+          .toUpperCase();
+
+
+      /* HEADER GREETING */
+
+      const welcomeHeading =
+        document.querySelector(
+          ".welcome h1"
+        );
+
+
+      if (welcomeHeading) {
+
+        welcomeHeading.textContent =
+          `👋 Hello, ${userName}!`;
+
+      }
+
+
+      /* SIDEBAR AVATAR */
+
+      document
+        .querySelectorAll(
+          ".avatar"
+        )
+        .forEach(
+          avatar => {
+
+            avatar.textContent =
+              firstLetter;
+
+          }
+        );
+
+
+      /* PROFILE NAME */
+
+      const profileDropdownName =
+        document.getElementById(
+          "profileDropdownName"
+        );
+
+
+      if (profileDropdownName) {
+
+        profileDropdownName.textContent =
+          userName;
+
+      }
+
+
+      /* PROFILE EMAIL */
+
+      const profileDropdownUsername =
+        document.getElementById(
+          "profileDropdownUsername"
+        );
+
+
+      if (profileDropdownUsername) {
+
+        profileDropdownUsername.textContent =
+          user.email ||
+          user.username ||
+          "Username";
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+       LOGIN
+    ====================================================== */
+
+    loginForm?.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        const email =
+          document
+            .getElementById(
+              "loginEmail"
+            )
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById(
+              "loginPassword"
+            )
+            .value;
+
+
+        loginMessage.textContent =
+          "Logging in...";
+
+
+        loginMessage.style.color =
+          "#666";
+
+
+        loginButton.disabled =
+          true;
+
+
+        try {
+
+          const response =
+            await fetch(
+              `${AUTH_API_BASE}/auth/login`,
+              {
+
+                method: "POST",
+
+                headers: {
+
+                  "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                  JSON.stringify({
+
+                    email,
+                    password
+
+                  })
+
+              }
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (
+            !response.ok ||
+            !data.success
+          ) {
+
+            throw new Error(
+              data.message ||
+              "Login failed."
+            );
+
+          }
+
+
+          localStorage.setItem(
+            "shoppingAgentToken",
+            data.token
+          );
+
+
+          localStorage.setItem(
+            "shoppingAgentUser",
+            JSON.stringify(
+              data.user
+            )
+          );
+
+
+          loginMessage.textContent =
+            "Login successful! 🎉";
+
+
+          loginMessage.style.color =
+            "green";
+
+
+          setTimeout(
+            () => {
+
+              showShoppingApp(
+                data.user
+              );
+
+            },
+            500
+          );
+
+
+        } catch (error) {
+
+          console.error(
+            "Login error:",
+            error
+          );
+
+
+          loginMessage.textContent =
+            error.message;
+
+
+          loginMessage.style.color =
+            "red";
+
+
+        } finally {
+
+          loginButton.disabled =
+            false;
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       REGISTER
+    ====================================================== */
+
+    registerForm?.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        const name =
+          document
+            .getElementById(
+              "registerName"
+            )
+            .value
+            .trim();
+
+
+        const email =
+          document
+            .getElementById(
+              "registerEmail"
+            )
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById(
+              "registerPassword"
+            )
+            .value;
+
+
+        registerMessage.textContent =
+          "Creating your account...";
+
+
+        registerMessage.style.color =
+          "#666";
+
+
+        registerButton.disabled =
+          true;
+
+
+        try {
+
+          const response =
+            await fetch(
+              `${AUTH_API_BASE}/auth/register`,
+              {
+
+                method: "POST",
+
+                headers: {
+
+                  "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                  JSON.stringify({
+
+                    name,
+                    email,
+                    password
+
+                  })
+
+              }
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (
+            !response.ok ||
+            !data.success
+          ) {
+
+            throw new Error(
+              data.message ||
+              "Registration failed."
+            );
+
+          }
+
+
+          registerMessage.textContent =
+            "Account created successfully! 🎉";
+
+
+          registerMessage.style.color =
+            "green";
+
+
+          registerForm.reset();
+
+
+          setTimeout(
+            () => {
+
+              registerForm.style.display =
+                "none";
+
+
+              loginForm.style.display =
+                "block";
+
+
+              loginMessage.textContent =
+                "Account created. Please login.";
+
+
+              loginMessage.style.color =
+                "green";
+
+            },
+            800
+          );
+
+
+        } catch (error) {
+
+          console.error(
+            "Registration error:",
+            error
+          );
+
+
+          registerMessage.textContent =
+            error.message;
+
+
+          registerMessage.style.color =
+            "red";
+
+
+        } finally {
+
+          registerButton.disabled =
+            false;
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       SWITCH LOGIN → REGISTER
+    ====================================================== */
+
+    showRegister?.addEventListener(
+      "click",
+      () => {
+
+        loginForm.style.display =
+          "none";
+
+
+        registerForm.style.display =
+          "block";
+
+
+        loginMessage.textContent =
+          "";
+
+
+        registerMessage.textContent =
+          "";
+
+      }
+    );
+
+
+
+    /* =====================================================
+       SWITCH REGISTER → LOGIN
+    ====================================================== */
+
+    showLogin?.addEventListener(
+      "click",
+      () => {
+
+        registerForm.style.display =
+          "none";
+
+
+        loginForm.style.display =
+          "block";
+
+
+        loginMessage.textContent =
+          "";
+
+
+        registerMessage.textContent =
+          "";
+
+      }
+    );
+
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    function logoutUser() {
+
+      localStorage.removeItem(
+        "shoppingAgentToken"
+      );
+
+
+      localStorage.removeItem(
+        "shoppingAgentUser"
+      );
+
+
+      if (shoppingApp) {
+
+        shoppingApp.style.display =
+          "none";
+
+      }
+
+
+      if (authScreen) {
+
+        authScreen.style.display =
+          "flex";
+
+      }
+
+
+      if (loginForm) {
+
+        loginForm.style.display =
+          "block";
+
+        loginForm.reset();
+
+      }
+
+
+      if (registerForm) {
+
+        registerForm.style.display =
+          "none";
+
+        registerForm.reset();
+
+      }
+
+
+      if (loginMessage) {
+
+        loginMessage.textContent =
+          "";
+
+      }
+
+
+      if (registerMessage) {
+
+        registerMessage.textContent =
+          "";
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+       PROFILE DROPDOWN
+    ====================================================== */
+
+    const profileButton =
+      document.getElementById(
+        "profileButton"
+      );
+
+
+    const profileDropdown =
+      document.getElementById(
+        "profileDropdown"
+      );
+
+
+    const logoutButton =
+      document.getElementById(
+        "logoutButton"
+      );
+
+
+    profileButton?.addEventListener(
+      "click",
+      event => {
+
+        event.stopPropagation();
+
+
+        if (!profileDropdown) {
+
+          return;
+
+        }
+
+
+        const isOpen =
+          profileDropdown.classList.contains(
+            "show"
+          );
+
+
+        profileDropdown.classList.toggle(
+          "show",
+          !isOpen
+        );
+
+
+        profileButton.setAttribute(
+          "aria-expanded",
+          String(!isOpen)
+        );
+
+      }
+    );
+
+
+    document.addEventListener(
+      "click",
+      event => {
+
+        if (
+          !profileDropdown ||
+          !profileButton
+        ) {
+
+          return;
+
+        }
+
+
+        if (
+          !profileDropdown.contains(
+            event.target
+          ) &&
+          !profileButton.contains(
+            event.target
+          )
+        ) {
+
+          profileDropdown.classList.remove(
+            "show"
+          );
+
+
+          profileButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+
+      }
+    );
+
+
+    logoutButton?.addEventListener(
+      "click",
+      () => {
+
+        if (profileDropdown) {
+
+          profileDropdown.classList.remove(
+            "show"
+          );
+
+        }
+
+
+        if (profileButton) {
+
+          profileButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+
+
+        logoutUser();
+
+      }
+    );
+
+
+    window.logoutUser =
+      logoutUser;
+
+
+
+    /* =====================================================
+       NOTIFICATION SYSTEM
+       REAL BACKEND DATA — NO HARDCODED NOTIFICATIONS
+    ====================================================== */
+
+    const notificationButton =
+      document.getElementById(
+        "notificationButton"
+      );
+
+
+    const notificationDropdown =
+      document.getElementById(
+        "notificationDropdown"
+      );
+
+
+    const notificationBadge =
+      document.getElementById(
+        "notificationBadge"
+      );
+
+
+    const markNotificationsRead =
+      document.getElementById(
+        "markNotificationsRead"
+      );
+
+
+    const notificationList =
+      document.getElementById(
+        "notificationList"
+      );
+
+
+    const notificationLoading =
+      document.getElementById(
+        "notificationLoading"
+      );
+
+
+    const noNotifications =
+      document.getElementById(
+        "noNotifications"
+      );
+
+
+
+    /* =====================================================
+       NOTIFICATION ICON
+    ====================================================== */
+
+    function getNotificationIcon(
+      notification = {}
+    ) {
+
+      const type =
+        String(
+          notification.type ||
+          notification.category ||
+          ""
+        ).toLowerCase();
+
+
+      if (
+        type.includes("price")
+      ) {
+
+        return {
+          emoji: "📉",
+          className: "price"
+        };
+
+      }
+
+
+      if (
+        type.includes("delivery") ||
+        type.includes("order")
+      ) {
+
+        return {
+          emoji: "🚚",
+          className: "delivery"
+        };
+
+      }
+
+
+      return {
+        emoji: "🔔",
+        className: "alert"
+      };
+
+    }
+
+
+
+    /* =====================================================
+       NOTIFICATION TIME
+    ====================================================== */
+
+    function formatNotificationTime(
+      notification
+    ) {
+
+      const rawDate =
+        notification.createdAt ||
+        notification.timestamp ||
+        notification.date;
+
+
+      if (!rawDate) {
+
+        return "";
+
+      }
+
+
+      const date =
+        new Date(rawDate);
+
+
+      if (
+        Number.isNaN(
+          date.getTime()
+        )
+      ) {
+
+        return "";
+
+      }
+
+
+      const diff =
+        Date.now() -
+        date.getTime();
+
+
+      const minutes =
+        Math.floor(
+          diff / 60000
+        );
+
+
+      if (minutes < 1) {
+
+        return "Just now";
+
+      }
+
+
+      if (minutes < 60) {
+
+        return `${minutes} min ago`;
+
+      }
+
+
+      const hours =
+        Math.floor(
+          minutes / 60
+        );
+
+
+      if (hours < 24) {
+
+        return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+
+      }
+
+
+      const days =
+        Math.floor(
+          hours / 24
+        );
+
+
+      return `${days} day${days === 1 ? "" : "s"} ago`;
+
+    }
+
+
+
+    /* =====================================================
+       RENDER NOTIFICATIONS
+    ====================================================== */
+
+    function renderNotifications(
+      notifications = []
+    ) {
+
+      if (!notificationList) {
+
+        return;
+
+      }
+
+
+      notificationList
+        .querySelectorAll(
+          ".notification-item"
+        )
+        .forEach(
+          item => item.remove()
+        );
+
+
+      if (notificationLoading) {
+
+        notificationLoading.style.display =
+          "none";
+
+      }
+
+
+      if (
+        !Array.isArray(
+          notifications
+        ) ||
+        notifications.length === 0
+      ) {
+
+        if (noNotifications) {
+
+          noNotifications.style.display =
+            "block";
+
+        }
+
+
+        updateNotificationCount();
+
+        return;
+
+      }
+
+
+      if (noNotifications) {
+
+        noNotifications.style.display =
+          "none";
+
+      }
+
+
+      notifications.forEach(
+        notification => {
+
+          const item =
+            document.createElement(
+              "div"
+            );
+
+
+          const isRead =
+            notification.read === true ||
+            notification.isRead === true;
+
+
+          item.className =
+            `notification-item${isRead ? "" : " unread"}`;
+
+
+          item.dataset.notificationId =
+            notification._id ||
+            notification.id ||
+            "";
+
+
+          const icon =
+            getNotificationIcon(
+              notification
+            );
+
+
+          const title =
+            notification.title ||
+            notification.heading ||
+            "Notification";
+
+
+          const message =
+            notification.message ||
+            notification.description ||
+            notification.text ||
+            "";
+
+
+          const time =
+            formatNotificationTime(
+              notification
+            );
+
+
+          item.innerHTML = `
+
+            <div class="notification-icon ${icon.className}">
+              ${icon.emoji}
+            </div>
+
+            <div class="notification-content">
+
+              <strong>
+                ${escapeNotificationHtml(title)}
+              </strong>
+
+              <p>
+                ${escapeNotificationHtml(message)}
+              </p>
+
+              <span>
+                ${escapeNotificationHtml(time)}
+              </span>
+
+            </div>
+
+          `;
+
+
+          item.addEventListener(
+            "click",
+            () => {
+
+              item.classList.remove(
+                "unread"
+              );
+
+
+              updateNotificationCount();
+
+            }
+          );
+
+
+          notificationList.insertBefore(
+            item,
+            noNotifications
+          );
+
+        }
+      );
+
+
+      updateNotificationCount();
+
+    }
+
+
+
+    /* =====================================================
+       ESCAPE NOTIFICATION TEXT
+    ====================================================== */
+
+    function escapeNotificationHtml(
+      value
+    ) {
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+
+      div.textContent =
+        String(
+          value || ""
+        );
+
+
+      return div.innerHTML;
+
+    }
+
+
+
+    /* =====================================================
+       UPDATE NOTIFICATION COUNT
+    ====================================================== */
+
+    function updateNotificationCount() {
+
+      if (!notificationBadge) {
+
+        return;
+
+      }
+
+
+      const unread =
+        document.querySelectorAll(
+          ".notification-item.unread"
+        );
+
+
+      const count =
+        unread.length;
+
+
+      if (count > 0) {
+
+        notificationBadge.textContent =
+          count;
+
+        notificationBadge.style.display =
+          "flex";
+
+      } else {
+
+        notificationBadge.textContent =
+          "";
+
+        notificationBadge.style.display =
+          "none";
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+   LOAD NOTIFICATIONS FROM BACKEND
+====================================================== */
+
+async function loadNotifications() {
+
+  const token =
+    localStorage.getItem(
+      "shoppingAgentToken"
+    );
+
+
+  // ===================================================
+  // NO TOKEN
+  // ===================================================
+
+  if (!token) {
+
+    renderNotifications([]);
+
+    return;
+
+  }
+
+
+  // ===================================================
+  // SHOW LOADING
+  // ===================================================
+
+  if (notificationLoading) {
+
+    notificationLoading.style.display =
+      "block";
+
+  }
+
+
+  // ===================================================
+  // FETCH NOTIFICATIONS
+  // ===================================================
+
+  try {
+
+    const response =
+      await fetch(
+        `${AUTH_API_BASE}/notifications`,
+        {
+
+          method: "GET",
+
+          headers: {
+
+            "Authorization":
+              `Bearer ${token}`,
+
+            "Content-Type":
+              "application/json"
+
+          }
+
+        }
+      );
+
+
+    // =================================================
+    // CHECK RESPONSE
+    // =================================================
+
+    if (!response.ok) {
+
+      throw new Error(
+        `Notification request failed: ${response.status}`
+      );
+
+    }
+
+
+    // =================================================
+    // READ RESPONSE
+    // =================================================
+
+    const data =
+      await response.json();
+
+
+    /*
+      Backend response:
+
+      {
+        success: true,
+        notifications: [],
+        unreadCount: 0
+      }
+
+      Also supports:
+      { data: [] }
+      []
+    */
+
+
+    const notifications =
+      Array.isArray(data)
+        ? data
+        : Array.isArray(
+            data.notifications
+          )
+          ? data.notifications
+          : Array.isArray(
+              data.data
+            )
+            ? data.data
+            : [];
+
+
+    // =================================================
+    // RENDER NOTIFICATIONS
+    // =================================================
+
+    renderNotifications(
+      notifications
+    );
+
+
+    // =================================================
+    // UPDATE BADGE FROM BACKEND
+    // =================================================
+
+    if (
+      typeof data.unreadCount === "number"
+    ) {
+
+      if (notificationBadge) {
+
+        if (
+          data.unreadCount > 0
+        ) {
+
+          notificationBadge.textContent =
+            data.unreadCount;
+
+          notificationBadge.style.display =
+            "flex";
+
+        } else {
+
+          notificationBadge.textContent =
+            "";
+
+          notificationBadge.style.display =
+            "none";
+
+        }
+
+      }
+
+    }
+
+
+  } catch (error) {
+
+    // =================================================
+    // ERROR
+    // =================================================
+
+    console.warn(
+      "Notifications could not be loaded:",
+      error.message
+    );
+
+
+    renderNotifications([]);
+
+  }
+
+}
+
+
+/* =====================================================
+   MAKE AVAILABLE GLOBALLY
+====================================================== */
+
+window.loadNotifications =
+  loadNotifications;
+
+
+    /* =====================================================
+       OPEN / CLOSE NOTIFICATIONS
+    ====================================================== */
+
+    notificationButton?.addEventListener(
+      "click",
+      event => {
+
+        event.stopPropagation();
+
+
+        if (!notificationDropdown) {
+
+          return;
+
+        }
+
+
+        const isOpen =
+          notificationDropdown.classList.contains(
+            "show"
+          );
+
+
+        notificationDropdown.classList.toggle(
+          "show",
+          !isOpen
+        );
+
+
+        notificationButton.setAttribute(
+          "aria-expanded",
+          String(!isOpen)
+        );
+
+
+        if (!isOpen) {
+
+          loadNotifications();
+
+        }
+
+      }
+    );
+
+    /* =====================================================
+   MARK ALL READ
+   REAL BACKEND UPDATE
+===================================================== */
+
+markNotificationsRead?.addEventListener(
+  "click",
+  async event => {
+
+    event.stopPropagation();
+
+    const token =
+      localStorage.getItem(
+        "shoppingAgentToken"
+      );
+
+    if (!token) {
+      return;
+    }
+
+    markNotificationsRead.disabled =
+      true;
+
+    const originalText =
+      markNotificationsRead.textContent;
+
+    markNotificationsRead.textContent =
+      "Marking...";
+
+
+    try {
+
+      const response =
+        await fetch(
+          `${AUTH_API_BASE}/notifications/read-all`,
+          {
+
+            method: "PUT",
+
+            headers: {
+
+              "Authorization":
+                `Bearer ${token}`,
+
+              "Content-Type":
+                "application/json"
+
+            }
+
+          }
+        );
+
+
+      const data =
+        await response.json();
+
+
+      if (
+        !response.ok ||
+        !data.success
+      ) {
+
+        throw new Error(
+          data.message ||
+          "Unable to mark notifications as read."
+        );
+
+      }
+
+
+      /*
+        Update the notification UI
+      */
+
+      document
+        .querySelectorAll(
+          ".notification-item.unread"
+        )
+        .forEach(
+          item => {
+
+            item.classList.remove(
+              "unread"
+            );
+
+          }
+        );
+
+
+      /*
+        Backend confirms zero unread
+      */
+
+      updateNotificationCount(0);
+
+
+      console.log(
+        "✅ All notifications marked as read."
+      );
+
+
+    } catch (error) {
+
+      console.error(
+        "❌ Mark notifications read error:",
+        error
+      );
+
+
+      alert(
+        error.message ||
+        "Unable to mark notifications as read."
+      );
+
+
+    } finally {
+
+      markNotificationsRead.disabled =
+        false;
+
+      markNotificationsRead.textContent =
+        originalText;
+
+    }
+
+  }
+);
+ 
+
+    /* =====================================================
+       CLOSE NOTIFICATIONS OUTSIDE
+    ====================================================== */
+
+    document.addEventListener(
+      "click",
+      event => {
+
+        if (
+          !notificationDropdown ||
+          !notificationButton
+        ) {
+
+          return;
+
+        }
+
+
+        if (
+          !notificationDropdown.contains(
+            event.target
+          ) &&
+          !notificationButton.contains(
+            event.target
+          )
+        ) {
+
+          notificationDropdown.classList.remove(
+            "show"
+          );
+
+
+          notificationButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       PRICE INSIGHTS — HOVER TOOLTIP
+    ====================================================== */
+
+    function setupPriceChartTooltip() {
+
+      const chart =
+        document.getElementById(
+          "priceInsightsChart"
+        );
+
+
+      const svg =
+        document.getElementById(
+          "priceInsightsSvg"
+        );
+
+
+      const line =
+        document.getElementById(
+          "priceInsightsLine"
+        );
+
+
+      const tooltip =
+        document.getElementById(
+          "priceChartTooltip"
+        );
+
+
+      if (
+        !chart ||
+        !svg ||
+        !line ||
+        !tooltip
+      ) {
+
+        return;
+
+      }
+
+
+      const pointsString =
+        line.getAttribute(
+          "points"
+        );
+
+
+      if (!pointsString) {
+
+        return;
+
+      }
+
+
+      const points =
+        pointsString
+          .trim()
+          .split(/\s+/)
+          .map(
+            point => {
+
+              const [
+                x,
+                y
+              ] =
+                point
+                  .split(",")
+                  .map(Number);
+
+
+              return {
+                x,
+                y
+              };
+
+            }
+          )
+          .filter(
+            point =>
+              Number.isFinite(point.x) &&
+              Number.isFinite(point.y)
+          );
+
+
+      if (!points.length) {
+
+        return;
+
+      }
+
+
+      /*
+        Create hover points over the line.
+      */
+
+      points.forEach(
+        point => {
+
+          const circle =
+            document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "circle"
+            );
+
+
+          circle.setAttribute(
+            "cx",
+            point.x
+          );
+
+
+          circle.setAttribute(
+            "cy",
+            point.y
+          );
+
+
+          circle.setAttribute(
+            "r",
+            "4"
+          );
+
+
+          circle.classList.add(
+            "price-chart-point"
+          );
+
+
+          svg.appendChild(
+            circle
+          );
+
+        }
+      );
+
+
+      const circles =
+        Array.from(
+          svg.querySelectorAll(
+            ".price-chart-point"
+          )
+        );
+
+
+      function getPriceHistory() {
+
+        const product =
+          window.appState &&
+          window.appState.selectedProduct;
+
+
+        if (
+          product &&
+          Array.isArray(
+            product.priceHistory
+          ) &&
+          product.priceHistory.length
+        ) {
+
+          return product.priceHistory;
+
+        }
+
+
+        return [
+          79990,
+          74990,
+          76990,
+          66990
+        ];
+
+      }
+
+
+      function getMappedPrice(
+        pointIndex
+      ) {
+
+        const prices =
+          getPriceHistory();
+
+
+        if (!prices.length) {
+
+          return 0;
+
+        }
+
+
+        const mappedIndex =
+          Math.round(
+            (
+              pointIndex /
+              Math.max(
+                points.length - 1,
+                1
+              )
+            ) *
+            (
+              prices.length - 1
+            )
+          );
+
+
+        return Number(
+          prices[
+            Math.max(
+              0,
+              Math.min(
+                mappedIndex,
+                prices.length - 1
+              )
+            )
+          ]
+        ) || 0;
+
+      }
+
+
+      function formatChartPrice(
+        value
+      ) {
+
+        return new Intl.NumberFormat(
+          "en-IN",
+          {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+          }
+        ).format(
+          Number(value) || 0
+        );
+
+      }
+
+
+      function showTooltip(
+        index
+      ) {
+
+        const point =
+          points[index];
+
+
+        if (!point) {
+
+          return;
+
+        }
+
+
+        const chartRect =
+          chart.getBoundingClientRect();
+
+
+        const svgRect =
+          svg.getBoundingClientRect();
+
+
+        const relativeX =
+          (
+            point.x /
+            300
+          ) *
+          svgRect.width;
+
+
+        const relativeY =
+          (
+            point.y /
+            100
+          ) *
+          svgRect.height;
+
+
+        const tooltipX =
+          (
+            svgRect.left -
+            chartRect.left
+          ) +
+          relativeX;
+
+
+        const tooltipY =
+          (
+            svgRect.top -
+            chartRect.top
+          ) +
+          relativeY;
+
+
+        const product =
+          window.appState &&
+          window.appState.selectedProduct;
+
+
+        const productName =
+          product?.name ||
+          "Price history";
+
+
+        tooltip.querySelector(
+          "strong"
+        ).textContent =
+          formatChartPrice(
+            getMappedPrice(
+              index
+            )
+          );
+
+
+        tooltip.querySelector(
+          "span"
+        ).textContent =
+          productName;
+
+
+        tooltip.style.left =
+          `${tooltipX}px`;
+
+
+        tooltip.style.top =
+          `${tooltipY}px`;
+
+
+        tooltip.classList.add(
+          "show"
+        );
+
+
+        circles.forEach(
+          circle =>
+            circle.classList.remove(
+              "active"
+            )
+        );
+
+
+        if (circles[index]) {
+
+          circles[index].classList.add(
+            "active"
+          );
+
+        }
+
+      }
+
+
+      chart.addEventListener(
+        "mousemove",
+        event => {
+
+          const rect =
+            chart.getBoundingClientRect();
+
+
+          const x =
+            event.clientX -
+            rect.left;
+
+
+          const chartWidth =
+            rect.width;
+
+
+          const normalizedX =
+            Math.max(
+              0,
+              Math.min(
+                1,
+                x /
+                chartWidth
+              )
+            );
+
+
+          const index =
+            Math.round(
+              normalizedX *
+              (
+                points.length - 1
+              )
+            );
+
+
+          showTooltip(
+            index
+          );
+
+        }
+      );
+
+
+      chart.addEventListener(
+        "mouseenter",
+        () => {
+
+          circles.forEach(
+            circle =>
+              circle.classList.add(
+                "visible"
+              )
+          );
+
+        }
+      );
+
+
+      chart.addEventListener(
+        "mouseleave",
+        () => {
+
+          tooltip.classList.remove(
+            "show"
+          );
+
+
+          circles.forEach(
+            circle => {
+
+              circle.classList.remove(
+                "visible"
+              );
+
+              circle.classList.remove(
+                "active"
+              );
+
+            }
+          );
+
+        }
+      );
+
+    }
+
+
+
+    /* =====================================================
+       START
+    ====================================================== */
+
+    setupPriceChartTooltip();
+
+    checkAuthentication();
+
+  </script>
+
+
+
+  <!-- =====================================================
+       MAIN APP SCRIPTS
+  ====================================================== -->
+
+  <script src="laptopVisuals.js"></script>
+
+  <script src="script.js"></script>
+
+  <script src="budgetSavings.js"></script>
+
+  <script src="cart.js"></script>
+
+  <script src="checkout.js"></script>
+
+  <script src="spendingGuard.js"></script>
+
+
+  <!-- =====================================================
+       RAZORPAY TEST CHECKOUT
+  ====================================================== -->
+
+  <script
+    src="https://checkout.razorpay.com/v1/checkout.js"
+  ></script>
+
+
+  <script src="paymentOptimizer.js"></script>
+
+  <script src="orderConfirmation.js"></script>
+
+</body>
+</html>
