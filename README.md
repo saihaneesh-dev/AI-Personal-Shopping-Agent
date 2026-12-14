@@ -22,15 +22,16 @@ The AI Personal Shopping Agent combines AI-powered product recommendations with 
 
 ⸻
 
-🛠️ Technology Stack
+## 🛠️ Technology Stack
 
-Category	Technologies
-Frontend	HTML5, CSS3, JavaScript
-Backend	Node.js, Express.js
-AI Integration	Google Gemini API
-Product Catalogue	JSON
-Payments	Razorpay
-Version Control	Git, GitHub
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| AI Integration | Google Gemini API |
+| Product Catalogue | JSON |
+| Payments | Razorpay |
+| Version Control | Git, GitHub |
 
 ⸻
 
