@@ -35,8 +35,9 @@ The AI Personal Shopping Agent combines AI-powered product recommendations with 
 
 ⸻
 
-📁 Project Structure
+## 📁 Project Structure
 
+```text
 AI-Personal-Shopping-Agent/
 │
 ├── backend/
