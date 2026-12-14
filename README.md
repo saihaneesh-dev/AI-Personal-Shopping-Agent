@@ -69,45 +69,35 @@ AI-Personal-Shopping-Agent/
 
 ⸻
 
-⚙️ Getting Started
+## 🚀 Getting Started
 
-Follow these steps to run the project locally.
+### Prerequisites
+- Node.js
+- npm
+- Google Gemini API key
+- Razorpay test account credentials
 
-Prerequisites
+### Install Backend Dependencies
 
-Make sure you have installed:
-
-* Node.js
-* npm
-* Google Gemini API key
-* Razorpay test account credentials
-* Git
-
-1. Clone the Repository
-
-git clone https://github.com/saihaneesh-dev/AI-Personal-Shopping-Agent.git
-
-2. Navigate to the Project
-
-cd AI-Personal-Shopping-Agent
-
-3. Install Backend Dependencies
-
+```bash
 cd backend
 npm install
+```
 
-4. Configure Environment Variables
+### Environment Variables
 
-Create a .env file inside the backend directory and add the environment variables required by the application.
+Create a `.env` file inside the backend directory.
 
-Use your own API credentials and payment configuration.
+```env
+GEMINI_API_KEY=your_gemini_api_key
+PORT=5001
+```
 
-Important: Never commit API keys, payment credentials, or other sensitive values to GitHub.
+### Start the Backend
 
-5. Start the Backend
-
+```bash
 npm start
-
+```
 Use the frontend files and the configured backend URL to access the application.
 
 ⸻
